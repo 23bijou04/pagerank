@@ -2,7 +2,7 @@
 
 **Groupe :** Georgette AGBENDA, Kathleen MARTHE, Aliman ASSAWA
 **Cours :** Large Scale Data Management (P. Molli), 2026-2027
-**Dépôt :** https://github.com/23bijou04/pagerank.git
+**Dépôt :** https://github.com/23bijou04/pagerank
 
 ---
 
@@ -91,7 +91,7 @@ Valeurs du calcul complet à 6 workers avec `pagerank_v2.py` (log : `logs/6w_100
 
 **Quelle est l'entité au centre de Wikipedia ?** C'est **United States**, avec un PageRank (1,4e-3) plus de deux fois supérieur à celui de la deuxième page (World War II, 6,6e-4). Le reste du classement est surtout composé de grands pays, de villes, de sujets très généraux (Animal, Association football) et de grands journaux. Beaucoup d'articles renvoient vers ces pages, donc elles accumulent du rang.
 
-**Remarque :** « Race and ethnicity in the United States Census » arrive 8ᵉ. On ne sait pas pourquoi, on suppose que beaucoup de pages de communes américaines pointent vers elle,.
+**Remarque :** « Race and ethnicity in the United States Census » arrive 8ᵉ. On ne sait pas pourquoi, on suppose que beaucoup de pages de communes américaines pointent vers elle.
 
 ---
 
@@ -128,7 +128,7 @@ Mêmes pages et même ordre pour 2, 4 et 6 workers. Valeurs du calcul à 6 worke
 
 Idée : une page importante **partout** (comme United States) a un PPR et un PR élevés, donc un rapport proche de 1 à 10. Une page importante **seulement près de Nantes** a un PPR élevé et un PR faible, donc un rapport énorme.
 
-On exclut la page Nantes elle-même (sinon elle est toujours première) et les pages dont le PPR est ≤ 1e-7 (voir 3.3).
+On exclut la page Nantes elle-même (sinon elle est toujours première) et les pages dont le PPR est ≤ 1e-7 (voir 3.4).
 
 Valeurs du calcul à 6 workers avec `pagerank_v2.py` (`resultats/2018_6w_100pct_v2/top_rapport.csv`). L'ordre des 3 premières pages (même rapport) est fixé par l'identifiant de page dans la v2.
 
