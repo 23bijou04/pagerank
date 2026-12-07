@@ -1,0 +1,11 @@
+status:
+  state: DONE
+  stateStartTime: '2026-11-30T01:38:00.148352Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-11-30T01:19:20.980297Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-11-30T01:19:21.045327Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-11-30T01:19:21.337202Z'

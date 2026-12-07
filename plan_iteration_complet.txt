@@ -1,0 +1,108 @@
+[plan A] contributions (jointure liens/rangs + groupBy dst) :
+== Physical Plan ==
+*(4) HashAggregate(keys=[dst#1], functions=[sum((rang#331 / cast(deg#21L as double)))])
++- Exchange hashpartitioning(dst#1, 48), ENSURE_REQUIREMENTS, [plan_id=599]
+   +- *(3) HashAggregate(keys=[dst#1], functions=[partial_sum((rang#331 / cast(deg#21L as double)))])
+      +- *(3) Project [dst#1, deg#21L, rang#331]
+         +- *(3) SortMergeJoin [src#0], [page#4], Inner
+            :- *(1) Filter isnotnull(src#0)
+            :  +- InMemoryTableScan [src#0, dst#1, deg#21L], [isnotnull(src#0)]
+            :        +- InMemoryRelation [src#0, dst#1, deg#21L], StorageLevel(disk, memory, deserialized, 1 replicas)
+            :              +- *(5) Project [src#0, dst#1, deg#21L]
+            :                 +- *(5) SortMergeJoin [src#0], [src#24], Inner
+            :                    :- *(2) Sort [src#0 ASC NULLS FIRST], false, 0
+            :                    :  +- Exchange hashpartitioning(src#0, 48), ENSURE_REQUIREMENTS, [plan_id=137]
+            :                    :     +- *(1) Filter isnotnull(src#0)
+            :                    :        +- *(1) ColumnarToRow
+            :                    :           +- FileScan parquet [src#0,dst#1] Batched: true, DataFilters: [isnotnull(src#0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int,dst:int>
+            :                    +- *(4) Sort [src#24 ASC NULLS FIRST], false, 0
+            :                       +- *(4) HashAggregate(keys=[src#24], functions=[count(1)])
+            :                          +- Exchange hashpartitioning(src#24, 48), ENSURE_REQUIREMENTS, [plan_id=147]
+            :                             +- *(3) HashAggregate(keys=[src#24], functions=[partial_count(1)])
+            :                                +- *(3) Filter isnotnull(src#24)
+            :                                   +- *(3) ColumnarToRow
+            :                                      +- FileScan parquet [src#24] Batched: true, DataFilters: [isnotnull(src#24)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int>
+            +- *(2) Filter isnotnull(page#4)
+               +- *(2) Scan ExistingRDD[page#4,rang#331]
+
+
+[plan B] nouveaux rangs (jointure pages/recu + formule), avant checkpoint :
+== Physical Plan ==
+*(6) Project [page#4, (1.0960636190398527E-8 + ((coalesce(recu#475, 0.0) + 4.110578570900251E-11) * 0.85)) AS rang#525]
++- *(6) SortMergeJoin [page#4], [dst#515], LeftOuter
+   :- *(1) Sort [page#4 ASC NULLS FIRST], false, 0
+   :  +- InMemoryTableScan [page#4]
+   :        +- InMemoryRelation [page#4], StorageLevel(disk, memory, deserialized, 1 replicas)
+   :              +- *(4) HashAggregate(keys=[page#4], functions=[])
+   :                 +- Exchange hashpartitioning(page#4, 48), ENSURE_REQUIREMENTS, [plan_id=49]
+   :                    +- *(3) HashAggregate(keys=[page#4], functions=[])
+   :                       +- Union
+   :                          :- *(1) Project [src#0 AS page#4]
+   :                          :  +- *(1) ColumnarToRow
+   :                          :     +- FileScan parquet [src#0] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<src:int>
+   :                          +- *(2) Project [dst#10 AS page#7]
+   :                             +- *(2) ColumnarToRow
+   :                                +- FileScan parquet [dst#10] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<dst:int>
+   +- *(5) Sort [dst#515 ASC NULLS FIRST], false, 0
+      +- *(5) HashAggregate(keys=[dst#515], functions=[sum((rang#331 / cast(deg#21L as double)))])
+         +- Exchange hashpartitioning(dst#515, 48), ENSURE_REQUIREMENTS, [plan_id=686]
+            +- *(4) HashAggregate(keys=[dst#515], functions=[partial_sum((rang#331 / cast(deg#21L as double)))])
+               +- *(4) Project [dst#515, deg#21L, rang#331]
+                  +- *(4) SortMergeJoin [src#514], [page#4], Inner
+                     :- *(2) Filter (isnotnull(src#514) AND isnotnull(dst#515))
+                     :  +- InMemoryTableScan [src#514, dst#515, deg#21L], [isnotnull(src#514), isnotnull(dst#515)]
+                     :        +- InMemoryRelation [src#514, dst#515, deg#21L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :              +- *(5) Project [src#0, dst#1, deg#21L]
+                     :                 +- *(5) SortMergeJoin [src#0], [src#24], Inner
+                     :                    :- *(2) Sort [src#0 ASC NULLS FIRST], false, 0
+                     :                    :  +- Exchange hashpartitioning(src#0, 48), ENSURE_REQUIREMENTS, [plan_id=137]
+                     :                    :     +- *(1) Filter isnotnull(src#0)
+                     :                    :        +- *(1) ColumnarToRow
+                     :                    :           +- FileScan parquet [src#0,dst#1] Batched: true, DataFilters: [isnotnull(src#0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int,dst:int>
+                     :                    +- *(4) Sort [src#24 ASC NULLS FIRST], false, 0
+                     :                       +- *(4) HashAggregate(keys=[src#24], functions=[count(1)])
+                     :                          +- Exchange hashpartitioning(src#24, 48), ENSURE_REQUIREMENTS, [plan_id=147]
+                     :                             +- *(3) HashAggregate(keys=[src#24], functions=[partial_count(1)])
+                     :                                +- *(3) Filter isnotnull(src#24)
+                     :                                   +- *(3) ColumnarToRow
+                     :                                      +- FileScan parquet [src#24] Batched: true, DataFilters: [isnotnull(src#24)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int>
+                     +- *(3) Filter isnotnull(page#4)
+                        +- *(3) Scan ExistingRDD[page#4,rang#331]
+
+
+[plan C] terme D (pages sans lien sortant) :
+== Physical Plan ==
+*(4) HashAggregate(keys=[], functions=[sum(rang#331)])
++- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=756]
+   +- *(3) HashAggregate(keys=[], functions=[partial_sum(rang#331)])
+      +- *(3) Project [rang#331]
+         +- *(3) SortMergeJoin [page#4], [page#478], LeftSemi
+            :- *(1) Filter isnotnull(page#4)
+            :  +- *(1) Scan ExistingRDD[page#4,rang#331]
+            +- *(2) Filter isnotnull(page#478)
+               +- InMemoryTableScan [page#478], [isnotnull(page#478)]
+                     +- InMemoryRelation [page#478], StorageLevel(disk, memory, deserialized, 1 replicas)
+                           +- *(4) SortMergeJoin [page#4], [src#47], LeftAnti
+                              :- *(1) Sort [page#4 ASC NULLS FIRST], false, 0
+                              :  +- InMemoryTableScan [page#4]
+                              :        +- InMemoryRelation [page#4], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              :              +- *(4) HashAggregate(keys=[page#4], functions=[])
+                              :                 +- Exchange hashpartitioning(page#4, 48), ENSURE_REQUIREMENTS, [plan_id=49]
+                              :                    +- *(3) HashAggregate(keys=[page#4], functions=[])
+                              :                       +- Union
+                              :                          :- *(1) Project [src#0 AS page#4]
+                              :                          :  +- *(1) ColumnarToRow
+                              :                          :     +- FileScan parquet [src#0] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<src:int>
+                              :                          +- *(2) Project [dst#10 AS page#7]
+                              :                             +- *(2) ColumnarToRow
+                              :                                +- FileScan parquet [dst#10] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<dst:int>
+                              +- *(3) Sort [src#47 ASC NULLS FIRST], false, 0
+                                 +- *(3) HashAggregate(keys=[src#47], functions=[])
+                                    +- Exchange hashpartitioning(src#47, 48), ENSURE_REQUIREMENTS, [plan_id=228]
+                                       +- *(2) HashAggregate(keys=[src#47], functions=[])
+                                          +- *(2) Filter isnotnull(src#47)
+                                             +- *(2) ColumnarToRow
+                                                +- FileScan parquet [src#47] Batched: true, DataFilters: [isnotnull(src#47)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int>
+
+
+[fin des plans]

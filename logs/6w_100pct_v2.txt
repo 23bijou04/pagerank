@@ -1,0 +1,253 @@
+Waiting for job output...
+26/11/30 12:24:42 INFO SparkEnv: Registering MapOutputTracker
+26/11/30 12:24:42 INFO SparkEnv: Registering BlockManagerMaster
+26/11/30 12:24:42 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/30 12:24:42 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/30 12:24:44 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/11/30 12:24:44 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/11/30 12:24:44 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/11/30 12:24:44 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/11/30 12:24:45 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-6w-m.europe-west1-b.c.pagerank-516022.internal./10.132.0.16:8032
+26/11/30 12:24:45 INFO AHSProxy: Connecting to Application History server at pr-6w-m.europe-west1-b.c.pagerank-516022.internal./10.132.0.16:10200
+26/11/30 12:24:46 INFO Configuration: resource-types.xml not found
+26/11/30 12:24:46 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/11/30 12:24:47 INFO YarnClientImpl: Submitted application application_1796004262493_0002
+26/11/30 12:24:48 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-6w-m.europe-west1-b.c.pagerank-516022.internal./10.132.0.16:8030
+26/11/30 12:24:50 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/30 12:24:50 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+[conf] cores=2 P=48 fraction=1.0
+26/11/30 12:24:57 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:24:59 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:24:59 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:25:36 INFO GhfsGlobalStorageStatistics: periodic connector metrics: {action_http_delete_request=4, action_http_delete_request_duration=180, action_http_delete_request_max=57, action_http_delete_request_mean=45, action_http_delete_request_min=39, action_http_post_request=12, action_http_post_request_duration=834, action_http_post_request_max=128, action_http_post_request_mean=69, action_http_post_request_min=32, action_http_put_request=6, action_http_put_request_duration=512, action_http_put_request_max=106, action_http_put_request_mean=85, action_http_put_request_min=74, directories_created=1, files_created=1, gcs_api_client_non_found_response_count=32, gcs_api_client_precondition_failed_response_count=1, gcs_api_client_side_error_count=33, gcs_api_time=3322, gcs_api_total_request_count=73, gcs_connector_time=2906, gcs_get_other_request=5, gcs_list_dir_request=2, gcs_list_dir_request_duration=53, gcs_list_dir_request_max=27, gcs_list_dir_request_mean=26, gcs_list_dir_request_min=26, gcs_list_file_request=8, gcs_list_file_request_duration=402, gcs_list_file_request_max=194, gcs_list_file_request_mean=50, gcs_list_file_request_min=23, gcs_metadata_request=34, gcs_metadata_request_duration=1172, gcs_metadata_request_max=183, gcs_metadata_request_mean=34, gcs_metadata_request_min=19, gs_filesystem_create=4, gs_filesystem_initialize=3, op_create=1, op_create_duration=133, op_create_max=133, op_create_mean=133, op_create_min=133, op_exists=4, op_get_file_status=7, op_get_file_status_duration=823, op_get_file_status_max=591, op_get_file_status_mean=117, op_get_file_status_min=27, op_get_list_status_result_size=58, op_hflush=42, op_hflush_duration=1633, op_hflush_max=378, op_hflush_mean=38, op_list_status=2, op_list_status_duration=76, op_list_status_max=46, op_list_status_mean=38, op_list_status_min=30, op_mkdirs=1, op_mkdirs_duration=241, op_mkdirs_max=241, op_mkdirs_mean=241, op_mkdirs_min=241, stream_write_bytes=363966, uptimeSeconds=52}
+[CONTEXT ratelimit_period="5 MINUTES" ]
+26/11/30 12:26:16 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 45]" ]
+[prep] pages=13685337 liens=163380007 pages_sans_lien_sortant=16420 duree=91.3s
+[conf] apres preparation : cores=24 executeurs=12
+[plan PR] plan d'une iteration :
+== Physical Plan ==
+*(4) HashAggregate(keys=[dst#1], functions=[sum((rang#335 / cast(deg#25L as double)))])
++- Exchange hashpartitioning(dst#1, 48), ENSURE_REQUIREMENTS, [plan_id=535]
+   +- *(3) HashAggregate(keys=[dst#1], functions=[partial_sum((rang#335 / cast(deg#25L as double)))])
+      +- *(3) Project [dst#1, deg#25L, rang#335]
+         +- *(3) SortMergeJoin [src#0], [page#8], Inner
+            :- *(1) Filter isnotnull(src#0)
+            :  +- InMemoryTableScan [src#0, dst#1, deg#25L], [isnotnull(src#0)]
+            :        +- InMemoryRelation [src#0, dst#1, deg#25L], StorageLevel(disk, memory, deserialized, 1 replicas)
+            :              +- *(5) Project [src#0, dst#1, deg#25L]
+            :                 +- *(5) SortMergeJoin [src#0], [src#28], Inner
+            :                    :- *(2) Sort [src#0 ASC NULLS FIRST], false, 0
+            :                    :  +- Exchange hashpartitioning(src#0, 48), ENSURE_REQUIREMENTS, [plan_id=137]
+            :                    :     +- *(1) Filter isnotnull(src#0)
+            :                    :        +- *(1) ColumnarToRow
+            :                    :           +- FileScan parquet [src#0,dst#1] Batched: true, DataFilters: [isnotnull(src#0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int,dst:int>
+            :                    +- *(4) Sort [src#28 ASC NULLS FIRST], false, 0
+            :                       +- *(4) HashAggregate(keys=[src#28], functions=[count(1)])
+            :                          +- Exchange hashpartitioning(src#28, 48), ENSURE_REQUIREMENTS, [plan_id=147]
+            :                             +- *(3) HashAggregate(keys=[src#28], functions=[partial_count(1)])
+            :                                +- *(3) Filter isnotnull(src#28)
+            :                                   +- *(3) ColumnarToRow
+            :                                      +- FileScan parquet [src#28] Batched: true, DataFilters: [isnotnull(src#28)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int>
+            +- *(2) Filter isnotnull(page#8)
+               +- *(2) Scan ExistingRDD[page#8,rang#335]
+
+
+26/11/30 12:27:24 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 57]" ]
+26/11/30 12:28:33 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 61]" ]
+26/11/30 12:29:45 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 61]" ]
+26/11/30 12:30:40 INFO GhfsGlobalStorageStatistics: periodic connector metrics: {action_http_delete_request=45, action_http_delete_request_duration=1992, action_http_delete_request_max=97, action_http_delete_request_mean=44, action_http_delete_request_min=33, action_http_post_request=94, action_http_post_request_duration=5504, action_http_post_request_max=128, action_http_post_request_mean=58, action_http_post_request_min=30, action_http_put_request=47, action_http_put_request_duration=4349, action_http_put_request_max=126, action_http_put_request_mean=92, action_http_put_request_min=74, directories_created=1, files_created=1, gcs_api_client_non_found_response_count=155, gcs_api_client_precondition_failed_response_count=1, gcs_api_client_side_error_count=156, gcs_api_time=18515, gcs_api_total_request_count=401, gcs_connector_time=13118, gcs_get_other_request=46, gcs_list_dir_request=2, gcs_list_dir_request_duration=53, gcs_list_dir_request_max=27, gcs_list_dir_request_mean=26, gcs_list_dir_request_min=26, gcs_list_file_request=8, gcs_list_file_request_duration=402, gcs_list_file_request_max=194, gcs_list_file_request_mean=50, gcs_list_file_request_min=23, gcs_metadata_request=157, gcs_metadata_request_duration=5044, gcs_metadata_request_max=183, gcs_metadata_request_mean=32, gcs_metadata_request_min=18, gs_filesystem_create=4, gs_filesystem_initialize=3, op_create=1, op_create_duration=133, op_create_max=133, op_create_mean=133, op_create_min=133, op_exists=4, op_get_file_status=7, op_get_file_status_duration=823, op_get_file_status_max=591, op_get_file_status_mean=117, op_get_file_status_min=27, op_get_list_status_result_size=58, op_hflush=324, op_hflush_duration=11845, op_hflush_max=378, op_hflush_mean=36, op_list_status=2, op_list_status_duration=76, op_list_status_max=46, op_list_status_mean=38, op_list_status_min=30, op_mkdirs=1, op_mkdirs_duration=241, op_mkdirs_max=241, op_mkdirs_mean=241, op_mkdirs_min=241, stream_write_bytes=26387487, uptimeSeconds=356}
+[CONTEXT ratelimit_period="5 MINUTES [skipped: 281]" ]
+26/11/30 12:30:45 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 66]" ]
+[iter PR] 20 iterations en 279.3s, moyenne 13.97s/iteration, somme des rangs=1.000000000000
+[plan PPR] plan d'une iteration :
+== Physical Plan ==
+*(4) HashAggregate(keys=[dst#1], functions=[sum((rang#3852 / cast(deg#25L as double)))])
++- Exchange hashpartitioning(dst#1, 48), ENSURE_REQUIREMENTS, [plan_id=3779]
+   +- *(3) HashAggregate(keys=[dst#1], functions=[partial_sum((rang#3852 / cast(deg#25L as double)))])
+      +- *(3) Project [dst#1, deg#25L, rang#3852]
+         +- *(3) SortMergeJoin [src#0], [page#8], Inner
+            :- *(1) Filter isnotnull(src#0)
+            :  +- InMemoryTableScan [src#0, dst#1, deg#25L], [isnotnull(src#0)]
+            :        +- InMemoryRelation [src#0, dst#1, deg#25L], StorageLevel(disk, memory, deserialized, 1 replicas)
+            :              +- *(5) Project [src#0, dst#1, deg#25L]
+            :                 +- *(5) SortMergeJoin [src#0], [src#28], Inner
+            :                    :- *(2) Sort [src#0 ASC NULLS FIRST], false, 0
+            :                    :  +- Exchange hashpartitioning(src#0, 48), ENSURE_REQUIREMENTS, [plan_id=137]
+            :                    :     +- *(1) Filter isnotnull(src#0)
+            :                    :        +- *(1) ColumnarToRow
+            :                    :           +- FileScan parquet [src#0,dst#1] Batched: true, DataFilters: [isnotnull(src#0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int,dst:int>
+            :                    +- *(4) Sort [src#28 ASC NULLS FIRST], false, 0
+            :                       +- *(4) HashAggregate(keys=[src#28], functions=[count(1)])
+            :                          +- Exchange hashpartitioning(src#28, 48), ENSURE_REQUIREMENTS, [plan_id=147]
+            :                             +- *(3) HashAggregate(keys=[src#28], functions=[partial_count(1)])
+            :                                +- *(3) Filter isnotnull(src#28)
+            :                                   +- *(3) ColumnarToRow
+            :                                      +- FileScan parquet [src#28] Batched: true, DataFilters: [isnotnull(src#28)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[gs://pagerank-georgette-516022/parquet/2018/liens], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:int>
+            +- *(2) Filter isnotnull(page#8)
+               +- *(2) Scan ExistingRDD[page#8,rang#3852]
+
+
+26/11/30 12:31:50 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 75]" ]
+26/11/30 12:32:52 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 78]" ]
+26/11/30 12:33:54 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 63]" ]
+26/11/30 12:34:55 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 61]" ]
+[iter PPR] 20 iterations en 226.9s, moyenne 11.34s/iteration, somme des rangs=1.000000000000
+[pages] N=13685337 1/N=7.307e-08
+[source] page=67453 liens_sortants=585 liens_entrants=2769
+[ppr] pages_avec_ppr_strictement_positif=7805674 sur 13685337
+26/11/30 12:35:02 INFO GoogleCloudStorageImpl: Checking if gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/rangs_pr/_temporary is HN enabled returned false
+26/11/30 12:35:02 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/rangs_pr/' directory.
+26/11/30 12:35:06 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/rangs_ppr/' directory.
+26/11/30 12:35:06 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+[rapport] pages_candidates(ppr>0, hors source)=7805673
+26/11/30 12:35:08 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:35:14 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:35:15 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/seuils/seuil_1e-09/' directory.
+26/11/30 12:35:16 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:35:22 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:35:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/seuils/seuil_1e-08/' directory.
+26/11/30 12:35:23 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:35:28 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:35:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/seuils/seuil_1e-07/' directory.
+26/11/30 12:35:30 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:35:34 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:35:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/seuils/seuil_1e-06/' directory.
+26/11/30 12:35:36 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/11/30 12:35:40 INFO GhfsGlobalStorageStatistics: periodic connector metrics: {action_http_delete_request=102, action_http_delete_request_duration=4444, action_http_delete_request_max=97, action_http_delete_request_mean=43, action_http_delete_request_min=31, action_http_post_request=201, action_http_post_request_duration=11813, action_http_post_request_max=128, action_http_post_request_mean=58, action_http_post_request_min=30, action_http_put_request=97, action_http_put_request_duration=8995, action_http_put_request_max=152, action_http_put_request_mean=92, action_http_put_request_min=52, directories_created=7, exception_count=12, files_created=7, files_deleted=12, gcs_api_client_non_found_response_count=373, gcs_api_client_precondition_failed_response_count=1, gcs_api_client_side_error_count=374, gcs_api_time=39935, gcs_api_total_request_count=906, gcs_connector_time=27327, gcs_get_other_request=91, gcs_list_dir_request=8, gcs_list_dir_request_duration=163, gcs_list_dir_request_max=27, gcs_list_dir_request_mean=20, gcs_list_dir_request_min=16, gcs_list_file_request=32, gcs_list_file_request_duration=912, gcs_list_file_request_max=194, gcs_list_file_request_mean=28, gcs_list_file_request_min=13, gcs_metadata_request=375, gcs_metadata_request_duration=11357, gcs_metadata_request_max=183, gcs_metadata_request_mean=30, gcs_metadata_request_min=11, gs_filesystem_create=4, gs_filesystem_initialize=3, op_create=7, op_create_duration=458, op_create_max=133, op_create_mean=65, op_create_min=41, op_delete=12, op_delete_duration=1088, op_delete_max=221, op_delete_mean=90, op_delete_min=20, op_exists=10, op_get_file_status=13, op_get_file_status_duration=1014, op_get_file_status_max=591, op_get_file_status_mean=78, op_get_file_status_min=26, op_get_list_status_result_size=58, op_hflush=850, op_hflush_duration=23032, op_hflush_max=378, op_hflush_mean=27, op_list_status=2, op_list_status_duration=76, op_list_status_max=46, op_list_status_mean=38, op_list_status_min=30, op_mkdirs=7, op_mkdirs_duration=948, op_mkdirs_max=241, op_mkdirs_mean=135, op_mkdirs_min=94, stream_write_bytes=67549742, stream_write_close_operations=6, stream_write_close_operations_max=148, stream_write_close_operations_mean=118, stream_write_close_operations_min=94, uptimeSeconds=656}
+[CONTEXT ratelimit_period="5 MINUTES [skipped: 561]" ]
+26/11/30 12:35:40 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:35:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/seuils/seuil_1e-05/' directory.
+[seuil] s=1e-09 pages_retenues=5280606 top20_communs_avec_seuil_1e-07=20/20 rapport_20e=5217.657010445424
+[seuil] s=1e-08 pages_retenues=2674057 top20_communs_avec_seuil_1e-07=20/20 rapport_20e=5217.657010445424
+[seuil] s=1e-07 pages_retenues=697573 top20_communs_avec_seuil_1e-07=20/20 rapport_20e=5217.657010445424
+[seuil] s=1e-06 pages_retenues=103098 top20_communs_avec_seuil_1e-07=20/20 rapport_20e=5217.657010445424
+[seuil] s=1e-05 pages_retenues=8524 top20_communs_avec_seuil_1e-07=20/20 rapport_20e=5217.657010445424
+[top_pr]
++--------+---------------------+----------------------------------------------+
+|page    |pr                   |titre                                         |
++--------+---------------------+----------------------------------------------+
+|3434750 |0.0014148832949318357|United States                                 |
+|32927   |6.551008877245807E-4 |World War II                                  |
+|31717   |6.18781717648185E-4  |United Kingdom                                |
+|11867   |5.575216863403275E-4 |Germany                                       |
+|30680   |5.273064379573395E-4 |The New York Times                            |
+|10568   |5.26107784881875E-4  |Association football                          |
+|68253   |5.238665105954396E-4 |List of sovereign states                      |
+|273285  |5.001766668508523E-4 |Race and ethnicity in the United States Census|
+|14533   |4.917292979757148E-4 |India                                         |
+|5042916 |4.686603297680938E-4 |Canada                                        |
+|645042  |4.433850701017694E-4 |New York City                                 |
+|11039790|4.122546259189382E-4 |Animal                                        |
+|606848  |4.094745499291358E-4 |Catholic Church                               |
+|5405    |4.064273464964873E-4 |China                                         |
+|4689264 |3.970956273810133E-4 |Australia                                     |
+|14532   |3.875544101357722E-4 |Italy                                         |
+|17867   |3.8500954135111597E-4|London                                        |
+|15573   |3.8268583764777207E-4|Japan                                         |
+|25391   |3.79828210052948E-4  |Russia                                        |
+|9316    |3.7972924835013845E-4|England                                       |
++--------+---------------------+----------------------------------------------+
+
+26/11/30 12:35:48 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:35:54 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/top_pr/' directory.
+[top_ppr]
+26/11/30 12:35:55 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-445109455261-8vf6polg/1a509a43-c85d-42eb-97ae-13af1352efae/spark-job-history/application_1796004262493_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 221]" ]
++--------+---------------------+-------------------------------------------+
+|page    |ppr                  |titre                                      |
++--------+---------------------+-------------------------------------------+
+|67453   |0.15219946991904146  |Nantes                                     |
+|38523   |0.0019091455070668153|Departments of France                      |
+|410219  |0.001690932310527812 |Communes of France                         |
+|22989   |0.001221907660337189 |Paris                                      |
+|32927   |0.0010606051755238932|World War II                               |
+|90579   |0.0010468218599944444|Loire-Atlantique                           |
+|31464821|0.0010395807849559564|Loire                                      |
+|3434750 |0.001037705333360378 |United States                              |
+|38748   |8.417610307571185E-4 |Brittany                                   |
+|198748  |8.362211165606029E-4 |Pays de la Loire                           |
+|11867   |8.250646251481294E-4 |Germany                                    |
+|31717   |8.072891447702895E-4 |United Kingdom                             |
+|196444  |7.648156880243484E-4 |Communes of the Loire-Atlantique department|
+|74493   |7.19475847972148E-4  |Prefectures in France                      |
+|14532   |6.886994125479666E-4 |Italy                                      |
+|40888948|6.807944607458197E-4 |Marseille                                  |
+|17730   |6.647692450459724E-4 |Latin                                      |
+|1570341 |6.443723045241578E-4 |Nantes Metropolis                          |
+|11188   |6.377830938060924E-4 |French Revolution                          |
+|26667   |5.994161149415169E-4 |Spain                                      |
++--------+---------------------+-------------------------------------------+
+
+26/11/30 12:35:58 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:36:03 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/top_ppr/' directory.
+[top_rapport]
++--------+---------------------+---------------------+------------------+---------------------------------+
+|page    |ppr                  |pr                   |rapport           |titre                            |
++--------+---------------------+---------------------+------------------+---------------------------------+
+|2426951 |2.2114451919843863E-4|2.672246322933544E-8 |8275.603835640053 |Brittany (region)                |
+|15757179|2.2114451919843863E-4|2.672246322933544E-8 |8275.603835640053 |Château des Ducs de Bretagne     |
+|34872912|2.2114451919843863E-4|2.672246322933544E-8 |8275.603835640053 |Ile de Nantes                    |
+|18002187|2.2115204577048258E-4|2.81675904363477E-8  |7851.294425422563 |West France                      |
+|3126238 |2.2346973650985024E-4|2.8574215207177788E-8|7820.678009512404 |Passage Pommeraye                |
+|41532084|2.2115124127756867E-4|2.8531265136069657E-8|7751.189448587961 |Coupes de France                 |
+|27729729|2.3579394153161294E-4|3.138544329276442E-8 |7512.8440701671625|Palais de la Bourse (Nantes)     |
+|54412906|2.216558915095126E-4 |2.956305026259484E-8 |7497.734149238537 |Cantons of Nantes                |
+|24309540|2.2134265652532222E-4|3.024829043910022E-8 |7317.526158080172 |Paul-Louis Rossi                 |
+|42457253|2.2120985609445915E-4|3.107592103366893E-8 |7118.36845816384  |Fouace                           |
+|32688942|4.1090112470688016E-4|6.122853013860523E-8 |6710.942166612664 |Île de Nantes                    |
+|24437379|2.2786528374965943E-4|3.568908294336686E-8 |6384.73350831813  |Tour Bretagne                    |
+|47475651|2.402289601716608E-4 |3.8558503838906545E-8|6230.245892717016 |Johanna Rolland                  |
+|37841509|2.225338612188671E-4 |3.662811940957444E-8 |6075.49240326812  |Order of the Ladies of the Cord  |
+|11586986|2.234764217425259E-4 |3.6813893157729635E-8|6070.437070728653 |Estuaire (biennale)              |
+|3379422 |2.2129862412381088E-4|3.697083677841482E-8 |5985.761843859986 |A Little Tour in France          |
+|45138510|2.2142825166122742E-4|3.858930134054607E-8 |5738.073610277341 |Timeline of Nantes               |
+|40827317|2.3194901151062317E-4|4.4172767240330375E-8|5250.9504385057035|École de design Nantes Atlantique|
+|15810211|2.2653204793371076E-4|4.3215536139393796E-8|5241.9122420006715|Piriac-sur-Mer                   |
+|14961741|2.360043784466737E-4 |4.523186901212703E-8 |5217.657010445424 |Théâtre Graslin                  |
++--------+---------------------+---------------------+------------------+---------------------------------+
+
+26/11/30 12:36:04 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+26/11/30 12:36:05 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2/top_rapport/' directory.
+[RESUME] P=48 fraction=1.0 prep=91.3s iter_PR=13.97s iter_PPR=11.34s
+26/11/30 12:36:05 INFO DataprocSparkPlugin: Shutting down driver plugin. metrics=[action_http_patch_request=0, files_created=11, gcs_api_server_timeout_count=0, op_get_list_status_result_size=58, op_open=0, action_http_delete_request=115, gcs_api_time=44658, gcs_backoff_count=0, gcs_api_client_unauthorized_response_count=0, stream_read_close_operations=0, stream_read_bytes_backwards_on_seek=0, gs_filesystem_create=4, exception_count=20, gcs_exception_count=0, gcs_api_total_request_count=1044, op_create=11, stream_read_vectored_operations=0, gcs_metadata_request=444, gcs_api_client_bad_request_count=0, action_http_put_request=106, op_create_non_recursive=0, gcs_api_client_gone_response_count=0, gs_filesystem_initialize=3, stream_read_vectored_incoming_ranges=0, stream_write_operations=0, gcs_list_dir_request=12, stream_read_operations=0, gcs_api_client_request_timeout_count=0, op_rename=0, op_get_file_status=17, op_glob_status=0, op_exists=14, stream_write_bytes=72524238, op_xattr_list=0, op_get_delegation_token=0, gcs_api_server_unavailable_count=0, directories_created=11, files_delete_rejected=0, stream_read_vectored_combined_ranges=0, op_xattr_get_named=0, gcs_list_file_request=48, op_hsync=0, action_http_get_request=0, stream_read_operations_incomplete=0, op_delete=20, stream_read_bytes=0, gcs_api_client_non_found_response_count=442, op_list_located_status=0, gcs_api_client_requested_range_not_statisfiable_count=0, op_hflush=933, op_list_status=2, stream_read_vectored_read_bytes_discarded=0, op_xattr_get_named_map=0, gcs_api_client_side_error_count=443, op_get_file_checksum=0, gcs_api_server_internal_error_count=0, stream_read_seek_bytes_skipped=0, stream_write_close_operations=10, gcs_get_media_request=0, gcs_connector_time=30527, files_deleted=20, action_http_post_request=223, op_mkdirs=11, gcs_api_client_rate_limit_error_count=0, op_copy_from_local_file=0, gcs_api_server_bad_gateway_count=0, stream_readVectored_range_duration=0, stream_read_seek_backward_operations=0, gcs_api_server_side_error_count=0, stream_read_seek_operations=0, gcs_get_other_request=96, stream_read_seek_forward_operations=0, gcs_api_client_precondition_failed_response_count=1, op_xattr_get_map=0, delegation_tokens_issued=0, gcs_backoff_time=0, gcs_list_dir_request_min=15, gcs_metadata_request_min=11, op_delete_min=19, op_glob_status_min=0, op_create_non_recursive_min=0, op_hsync_min=0, op_xattr_get_named_min=0, op_xattr_get_named_map_min=0, op_hflush_min=0, op_xattr_list_min=0, action_http_put_request_min=52, op_open_min=0, gcs_list_file_request_min=13, stream_write_close_operations_min=94, op_create_min=41, action_http_delete_request_min=30, op_mkdirs_min=83, op_list_status_min=30, gcs_get_media_request_min=0, stream_readVectored_range_duration_min=0, stream_read_vectored_operations_min=0, stream_read_close_operations_min=0, stream_read_operations_min=0, stream_read_seek_operations_min=0, op_xattr_get_map_min=0, stream_write_operations_min=0, action_http_patch_request_min=0, op_get_file_status_min=22, op_rename_min=0, delegation_tokens_issued_min=0, action_http_post_request_min=30, stream_read_close_operations_max=0, stream_read_seek_operations_max=0, op_hflush_max=378, op_xattr_list_max=0, op_xattr_get_map_max=0, action_http_put_request_max=152, action_http_patch_request_max=0, action_http_post_request_max=128, stream_write_close_operations_max=188, action_http_delete_request_max=97, op_mkdirs_max=241, gcs_get_media_request_max=0, op_rename_max=0, stream_read_vectored_operations_max=0, stream_readVectored_range_duration_max=0, op_xattr_get_named_map_max=0, stream_write_operations_max=0, stream_read_operations_max=0, op_xattr_get_named_max=0, op_glob_status_max=0, op_create_non_recursive_max=0, op_get_file_status_max=591, op_open_max=0, delegation_tokens_issued_max=0, gcs_list_file_request_max=194, gcs_metadata_request_max=183, op_create_max=133, op_delete_max=221, op_list_status_max=46, op_hsync_max=0, gcs_list_dir_request_max=34, op_open_mean=0, op_xattr_list_mean=0, op_rename_mean=0, op_xattr_get_map_mean=0, gcs_list_dir_request_mean=21, op_glob_status_mean=0, stream_read_seek_operations_mean=0, gcs_list_file_request_mean=25, stream_write_operations_mean=0, op_hflush_mean=25, gcs_metadata_request_mean=29, op_list_status_mean=38, stream_read_close_operations_mean=0, op_xattr_get_named_map_mean=0, stream_read_vectored_operations_mean=0, op_mkdirs_mean=119, action_http_post_request_mean=58, stream_write_close_operations_mean=126, action_http_put_request_mean=91, action_http_patch_request_mean=0, op_hsync_mean=0, delegation_tokens_issued_mean=0, action_http_delete_request_mean=43, stream_read_operations_mean=0, op_create_mean=65, op_delete_mean=89, op_create_non_recursive_mean=0, stream_readVectored_range_duration_mean=0, op_xattr_get_named_mean=0, gcs_get_media_request_mean=0, op_get_file_status_mean=66, op_delete_duration=1787, op_get_file_status_duration=1134, action_http_put_request_duration=9724, stream_write_operations_duration=0, op_hsync_duration=0, gcs_metadata_request_duration=13088, gcs_get_media_request_duration=0, gcs_list_file_request_duration=1214, op_list_status_duration=76, op_mkdirs_duration=1315, op_open_duration=0, op_create_duration=718, op_hflush_duration=24230, gcs_list_dir_request_duration=256, op_glob_status_duration=0, stream_read_operations_duration=0, action_http_delete_request_duration=4994, action_http_post_request_duration=13017, op_rename_duration=0]
+Job [2cf7623ea732470b9acbade1a21d3fe2] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-445109455261-7c6w2c0i/google-cloud-dataproc-metainfo/1a509a43-c85d-42eb-97ae-13af1352efae/jobs/2cf7623ea732470b9acbade1a21d3fe2/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-445109455261-7c6w2c0i/google-cloud-dataproc-metainfo/1a509a43-c85d-42eb-97ae-13af1352efae/jobs/2cf7623ea732470b9acbade1a21d3fe2/driveroutput
+jobUuid: 589b6b9a-c408-3014-a58f-9e344aeacf43
+placement:
+  clusterName: pr-6w
+  clusterUuid: 1a509a43-c85d-42eb-97ae-13af1352efae
+pysparkJob:
+  args:
+  - --liens
+  - gs://pagerank-georgette-516022/parquet/2018/liens
+  - --titres
+  - gs://pagerank-georgette-516022/parquet/2018/titres
+  - --sortie
+  - gs://pagerank-georgette-516022/resultats/2018_6w_100pct_v2
+  - --P
+  - '48'
+  - --fraction
+  - '1.0'
+  mainPythonFileUri: gs://pagerank-georgette-516022/code/pagerank_v2.py
+reference:
+  jobId: 2cf7623ea732470b9acbade1a21d3fe2
+  projectId: pagerank-516022
+status:
+  state: DONE
+  stateStartTime: '2026-11-30T12:36:08.729449Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-11-30T12:24:36.116497Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-11-30T12:24:36.221685Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-11-30T12:24:36.543205Z'
+yarnApplications:
+- memoryMbSeconds: '53954008'
+  name: pagerank_v2
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-6w-m.europe-west1-b.c.pagerank-516022.internal.:8088/proxy/application_1796004262493_0002/
+  vcoreSeconds: '15928'
